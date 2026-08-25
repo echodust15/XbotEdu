@@ -19,6 +19,7 @@ public class DriveSubsystem extends BaseDriveSubsystem implements DataFrameRefre
 
     public final XCANMotorController frontLeft;
     public final XCANMotorController frontRight;
+    private boolean precisionModeToggled = false;
 
     DoubleProperty dp;
 
@@ -37,16 +38,26 @@ public class DriveSubsystem extends BaseDriveSubsystem implements DataFrameRefre
     }
 
     public void tankDrive(double leftPower, double rightPower) {
-        // You'll need to take these power values and assign them to all of the motors.
+        // You'll need to take these power values and assign them to all the motors.
         // As an example, here is some code that has the frontLeft motor to spin
         // according to the value of leftPower:
-        frontLeft.setPower(leftPower);
+        if(precisionModeToggled) {
+            frontLeft.setPower(leftPower*-0.5);
+            frontRight.setPower(rightPower*-0.5);
+        }
+        else {
+            frontLeft.setPower(leftPower*-1);
+            frontRight.setPower(rightPower*-1);
+        }
         // TODO: Add code to set the right motors to the rightPower value.
 
     }
+    public void togglePrecisionMode() {
+        this.precisionModeToggled =!precisionModeToggled;
+    }
 
 
-    // You can ignore all of the code undearneat this comment -->
+    // You can ignore all the code underneath this comment -->
     // You won't have to touch it.
 
     @Override
