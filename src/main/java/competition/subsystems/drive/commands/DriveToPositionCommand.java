@@ -5,23 +5,31 @@ import javax.inject.Inject;
 import xbot.common.command.BaseCommand;
 import competition.subsystems.drive.DriveSubsystem;
 import competition.subsystems.pose.PoseSubsystem;
+import xbot.common.properties.DoubleProperty;
+import xbot.common.properties.PropertyFactory;
 
 public class DriveToPositionCommand extends BaseCommand {
 
     DriveSubsystem drive;
     PoseSubsystem pose;
+    double goal;
+    DoubleProperty pProperty;
+
+
 
     @Inject
-    public DriveToPositionCommand(DriveSubsystem driveSubsystem, PoseSubsystem pose) {
+    public DriveToPositionCommand(DriveSubsystem driveSubsystem, PoseSubsystem pose, PropertyFactory propertyFactory) {
         this.drive = driveSubsystem;
         this.pose = pose;
+        propertyFactory.setPrefix(this);
+        pProperty = propertyFactory.createPersistentProperty("p", 1);
     }
 
     public void setTargetPosition(double position) {
+        this.goal = position;
         // This method will be called by the test, and will give you a goal distance.
         // You'll need to remember this target position and use it in your calculations.
     }
-
     @Override
     public void initialize() {
         // If you have some one-time setup, do it here.
@@ -29,23 +37,30 @@ public class DriveToPositionCommand extends BaseCommand {
 
     @Override
     public void execute() {
+        double currentPosition = pose.getPosition();
+        double error = goal - currentPosition;
+        double p = pProperty.get();
+        double power = error * p;
+        drive.tankDrive(power,power);
         // Here you'll need to figure out a technique that:
         // - Gets the robot to move to the target position
         // - Hint: use pose.getPosition() to find out where you are
         // - Gets the robot stop (or at least be moving really really slowly) at the
         // target position
-
         // How you do this is up to you. If you get stuck, ask a mentor or student for
         // some hints!
-        drive.tankDrive(0.25,0.25);
-        pose.getPosition();
+        //drive.tankDrive(0.25,0.25);
+        //pose.getPosition();
     }
 
     @Override
     public boolean isFinished() {
+        double currentPosition = pose.getPosition();
+        double error = goal-currentPosition;
+        return error > -0.01 && error < 0.01;
+
+    }
         // Modify this to return true once you have met your goal,
         // and you're moving fairly slowly (ideally stopped)
-        return false;
-    }
 
 }

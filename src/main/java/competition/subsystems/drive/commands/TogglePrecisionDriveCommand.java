@@ -16,7 +16,7 @@ public class TogglePrecisionDriveCommand extends BaseCommand {
 
     @Override
     public void initialize() {
-        drive.togglePrecisionMode();
+        drive.isPrecisionModeActive =!drive.isPrecisionModeActive;
         // Here, you want to call the DriveSubsystem and tell it to change its precision
         // mode.
         // This means you'll need to add a new method into DriveSubsystem, and there are
@@ -42,10 +42,10 @@ public class TogglePrecisionDriveCommand extends BaseCommand {
 
     @Override
     public boolean isFinished() {
+        return true;
         // Commands keep running until they are finished.
         // Since we want this command to just run once (toggling precision mode), we
         // say that the command is finished right away.
-        return true;
     }
 
 }
