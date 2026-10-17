@@ -1,0 +1,97 @@
+---- AspectJ Properties ---
+AspectJ Compiler 1.9.22 built on Saturday Mar 23, 2024 at 09:58:15 PDT
+---- Dump Properties ---
+Dump file: ajcore.20260919.135543.342.txt
+Dump reason: java.io.FileNotFoundException
+Dump on exception: true
+Dump at exit condition: abort
+---- Exception Information ---
+java.io.FileNotFoundException: C:\Users\1lica\IdeaProjects\XbotEdu\XbotEdu\build\classes\java\main\competition\electrical_contract\CompetitionContract_Factory.class (The system cannot find the file specified)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:216)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:157)
+	at org.aspectj.weaver.bcel.BcelWeaver.addClassFile(BcelWeaver.java:463)
+	at org.aspectj.ajdt.internal.core.builder.AjBuildManager.initBcelWorld(AjBuildManager.java:896)
+	at org.aspectj.ajdt.internal.core.builder.AjBuildManager.performBuild(AjBuildManager.java:252)
+	at org.aspectj.ajdt.internal.core.builder.AjBuildManager.batchBuild(AjBuildManager.java:188)
+	at org.aspectj.ajdt.ajc.AjdtCommand.doCommand(AjdtCommand.java:103)
+	at org.aspectj.ajdt.ajc.AjdtCommand.runCommand(AjdtCommand.java:47)
+	at org.aspectj.tools.ajc.Main.run(Main.java:385)
+	at org.aspectj.tools.ajc.Main.runMain(Main.java:274)
+	at org.aspectj.tools.ajc.Main.main(Main.java:92)
+---- System Properties ---
+java.specification.version=17
+sun.cpu.isalist=amd64
+sun.jnu.encoding=Cp1252
+java.class.path=C:\Users\1lica\.gradle\caches\modules-2\files-2.1\org.aspectj\aspectjtools\1.9.22\2c3790b580bba8e855a58a8255e4b6e7a2a948fe\aspectjtools-1.9.22.jar
+java.vm.vendor=Eclipse Adoptium
+sun.arch.data.model=64
+user.variant=
+java.vendor.url=https://adoptium.net/
+user.timezone=America/Los_Angeles
+java.vm.specification.version=17
+os.name=Windows 11
+user.country=US
+sun.java.launcher=SUN_STANDARD
+sun.boot.library.path=C:\Users\Public\wpilib\2026\jdk\bin
+sun.java.command=org.aspectj.tools.ajc.Main -argfile C:\Users\1lica\IdeaProjects\XbotEdu\XbotEdu\build\tmp\compileJava\ajc.options
+jdk.debug=release
+sun.cpu.endian=little
+user.home=C:\Users\1lica
+user.language=en
+java.specification.vendor=Oracle Corporation
+java.version.date=2025-07-15
+java.home=C:\Users\Public\wpilib\2026\jdk
+file.separator=\
+java.vm.compressedOopsMode=Zero based
+line.separator=
+
+java.vm.specification.vendor=Oracle Corporation
+java.specification.name=Java Platform API Specification
+user.script=
+sun.management.compiler=HotSpot 64-Bit Tiered Compilers
+java.runtime.version=17.0.16+8
+user.name=1lica
+path.separator=;
+os.version=10.0
+java.runtime.name=OpenJDK Runtime Environment
+file.encoding=UTF-8
+java.vm.name=OpenJDK 64-Bit Server VM
+java.vendor.version=Temurin-17.0.16+8
+java.vendor.url.bug=https://github.com/adoptium/adoptium-support/issues
+java.io.tmpdir=C:\Users\1lica\AppData\Local\Temp\
+java.version=17.0.16
+user.dir=C:\Users\1lica\IdeaProjects\XbotEdu\XbotEdu
+os.arch=amd64
+java.vm.specification.name=Java Virtual Machine Specification
+sun.os.patch.level=
+native.encoding=Cp1252
+java.library.path=C:\Users\Public\wpilib\2026\jdk\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\Git\cmd;C:\Users\1lica\AppData\Local\Programs\Eclipse Adoptium\jdk-17.0.20.8-hotspot\bin;C:\Users\1lica\AppData\Local\Microsoft\WindowsApps;C:\ProgramData\1lica\GitHubDesktop\bin;C:\Users\1lica\AppData\Local\GitHubDesktop\bin;C:\Users\1lica\AppData\Local\Programs\Microsoft VS Code\bin;.
+java.vm.info=mixed mode, sharing
+java.vendor=Eclipse Adoptium
+java.vm.version=17.0.16+8
+java.specification.maintenance.version=1
+sun.io.unicode.encoding=UnicodeLittle
+java.class.version=61.0
+---- Command Line ---
+-argfile
+C:\Users\1lica\IdeaProjects\XbotEdu\XbotEdu\build\tmp\compileJava\ajc.options
+---- Full Classpath ---
+Empty
+---- Compiler Messages ---
+abort ABORT -- (FileNotFoundException) C:\Users\1lica\IdeaProjects\XbotEdu\XbotEdu\build\classes\java\main\competition\electrical_contract\CompetitionContract_Factory.class (The system cannot find the file specified)
+C:\Users\1lica\IdeaProjects\XbotEdu\XbotEdu\build\classes\java\main\competition\electrical_contract\CompetitionContract_Factory.class (The system cannot find the file specified)
+java.io.FileNotFoundException: C:\Users\1lica\IdeaProjects\XbotEdu\XbotEdu\build\classes\java\main\competition\electrical_contract\CompetitionContract_Factory.class (The system cannot find the file specified)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:216)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:157)
+	at org.aspectj.weaver.bcel.BcelWeaver.addClassFile(BcelWeaver.java:463)
+	at org.aspectj.ajdt.internal.core.builder.AjBuildManager.initBcelWorld(AjBuildManager.java:896)
+	at org.aspectj.ajdt.internal.core.builder.AjBuildManager.performBuild(AjBuildManager.java:252)
+	at org.aspectj.ajdt.internal.core.builder.AjBuildManager.batchBuild(AjBuildManager.java:188)
+	at org.aspectj.ajdt.ajc.AjdtCommand.doCommand(AjdtCommand.java:103)
+	at org.aspectj.ajdt.ajc.AjdtCommand.runCommand(AjdtCommand.java:47)
+	at org.aspectj.tools.ajc.Main.run(Main.java:385)
+	at org.aspectj.tools.ajc.Main.runMain(Main.java:274)
+	at org.aspectj.tools.ajc.Main.main(Main.java:92)
+

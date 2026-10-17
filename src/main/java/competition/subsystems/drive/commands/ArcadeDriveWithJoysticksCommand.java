@@ -11,10 +11,12 @@ public class ArcadeDriveWithJoysticksCommand extends BaseCommand {
     OperatorInterface operatorInterface;
     DriveSubsystem drive;
 
+
     @Inject
     public ArcadeDriveWithJoysticksCommand(DriveSubsystem driveSubsystem, OperatorInterface oi) {
         this.operatorInterface = oi;
         this.drive = driveSubsystem;
+        this.addRequirements(drive);
     }
 
     @Override
@@ -24,6 +26,14 @@ public class ArcadeDriveWithJoysticksCommand extends BaseCommand {
 
     @Override
     public void execute() {
+        double rotation = -operatorInterface.gamepad.getLeftStickX();
+        double velocity = operatorInterface.gamepad.getLeftStickY();
+
+
+        double leftPower = rotation + velocity;
+        double rightPower = -rotation + velocity;
+
+        drive.tankDrive(leftPower,rightPower);
 
     }
 

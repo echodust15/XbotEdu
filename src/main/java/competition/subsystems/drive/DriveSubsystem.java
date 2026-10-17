@@ -44,8 +44,8 @@ public class DriveSubsystem extends BaseDriveSubsystem implements DataFrameRefre
         // As an example, here is some code that has the frontLeft motor to spin
         // according to the value of leftPower:
         if (isPrecisionModeActive) {
-            leftPower  = leftPower* 0.5;
-            rightPower = rightPower * 0.5;
+            leftPower  = leftPower* 0.1;
+            rightPower = rightPower * 0.1;
         }
         frontLeft.setPower(leftPower);
         frontRight.setPower(rightPower);
