@@ -5,13 +5,17 @@ import competition.subsystems.pose.PoseSubsystem;
 import edu.wpi.first.math.MathUtil;
 import xbot.common.command.BaseCommand;
 
+import javax.inject.Inject;
+
 public class RelativeDistanceCommand extends BaseCommand {
     DriveSubsystem drive;
     PoseSubsystem pose;
     double start;
     private double velocity = 0;
     private double distanceTravel;
+    public double previousPosition;
 
+    @Inject
     public RelativeDistanceCommand(DriveSubsystem driveSubsystem, PoseSubsystem poseSubsystem) {
     this.drive = driveSubsystem;
     this.pose = poseSubsystem;
@@ -25,6 +29,8 @@ public void setDistanceTravel(double distanceTravel) {
 @Override
 public void initialize() {
     start = pose.getPosition();
+    previousPosition = start;
+    velocity = 0;
 }
 
 
@@ -32,10 +38,12 @@ public void initialize() {
 public void execute() {
     double currentPosition = pose.getPosition();
     double error = start + distanceTravel - currentPosition;
-    velocity = currentPosition - start;
+    velocity = currentPosition - previousPosition;
+    previousPosition = currentPosition;
     double power = error * 2 - velocity * 50;
     power = MathUtil.clamp(power, -1, 1);
     drive.tankDrive(power,power);
+
 
 
 }

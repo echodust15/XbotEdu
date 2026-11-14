@@ -12,7 +12,9 @@ public class TurnLeft90DegreesCommand extends BaseCommand {
     PoseSubsystem pose;
     double goal;
     double prevError;
-
+    double dt;
+    double deltaError;
+    double currentRotation;
     static private double normalize(double degrees) {
         return Math.IEEEremainder(degrees, 360);
     }
@@ -30,17 +32,28 @@ public class TurnLeft90DegreesCommand extends BaseCommand {
 
     @Override
     public void execute() {
-        double dt = 0.02;
-        double currentRotation = pose.getCurrentHeading().getDegrees();
+        dt = 0.02;
+        currentRotation = pose.getCurrentHeading().getDegrees();
         double error = Math.IEEEremainder(goal - currentRotation, 360);
         error += error * dt;
 
-        double deltaError = normalize(error - prevError);
+         deltaError = normalize(error - prevError);
         double derivative = deltaError / dt;
         double power = 0.2 * error + 0.02 * derivative;
         drive.tankDrive(-power,power);
 
         prevError = error;
     }
+    @Override
+    public boolean isFinished() {
+        currentRotation = pose.getCurrentHeading().getDegrees();
+        double error = Math.IEEEremainder(goal - currentRotation, 360);
+        error += error * dt;
 
+        boolean atGoal = error > -0.01 && error < 0.01;
+        boolean notMoving = deltaError> -0.01 && deltaError < 0.01;
+        return atGoal && notMoving;
+
+
+    }
 }
