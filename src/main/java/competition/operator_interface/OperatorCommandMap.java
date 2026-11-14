@@ -3,6 +3,7 @@ package competition.operator_interface;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
+import competition.subsystems.drive.commands.RelativeDistanceCommand;
 import competition.subsystems.drive.commands.TogglePrecisionDriveCommand;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
@@ -38,12 +39,12 @@ public class OperatorCommandMap {
 
 
     @Inject
-    public void setupDriveToPositionTesting(DriveToPositionCommand driveToPositionCommand, EduSimulator simulator) {
+    public void setupDriveToPositionTesting(RelativeDistanceCommand relativeDistanceCommand, EduSimulator simulator) {
         // let's teleport the robot back to the start each time the button is pressed so repeated testing is easier
         SmartDashboard.putData("DriveToPosition",
                 new InstantCommand(() -> {
                     simulator.reset();
-                }).andThen(driveToPositionCommand));
-        driveToPositionCommand.setTargetPosition(5);
+                }).andThen(relativeDistanceCommand));
+        relativeDistanceCommand.setDistanceTravel(5);
     }
 }

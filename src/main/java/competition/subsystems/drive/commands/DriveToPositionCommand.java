@@ -23,12 +23,12 @@ public class DriveToPositionCommand extends BaseCommand {
 
 
     @Inject
-    public DriveToPositionCommand(DriveSubsystem driveSubsystem, PoseSubsystem pose, PropertyFactory propertyFactory) {
+    public DriveToPositionCommand(DriveSubsystem driveSubsystem, PoseSubsystem poseSubsystem, PropertyFactory propertyFactory) {
         this.drive = driveSubsystem;
-        this.pose = pose;
+        this.pose = poseSubsystem;
         propertyFactory.setPrefix(this);
         //pProperty = propertyFactory.createPersistentProperty("p",1);
-       // dProperty = propertyFactory.createPersistentProperty("d", 1);
+
     }
 
     public void setTargetPosition(double position) {
